@@ -1,17 +1,14 @@
-/** @type {import('next').NextConfig} */
+import withSerwistInit from '@serwist/next';
 
-import withPWA from '@ducanh2912/next-pwa';
-
-export default withPWA({
-  pwa: {
-    dest: 'public',
-    cacheOnFrontEndNav: true,
-    aggressiveFrontEndNavCaching: true,
-    reloadOnOnline: true,
-    sw: true,
-    disable: false,
-    workboxOptions: {
-      disableDevLogs: true,
-    },
-  },
+const withSerwist = withSerwistInit({
+  swSrc: 'src/app/sw.ts',
+  swDest: 'public/sw.js',
+  cacheOnNavigation: true,
+  reloadOnOnline: true,
+  disable: process.env.NODE_ENV === 'development',
 });
+
+/** @type {import('next').NextConfig} */
+const nextConfig = {};
+
+export default withSerwist(nextConfig);
