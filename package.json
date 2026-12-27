@@ -40,6 +40,9 @@
   "overrides": {
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
-    "serialize-javascript": "^7.1.4"
+    "serialize-javascript": "^7.1.4",
+    "@serwist/next": {
+      "semver": "^7.8.6"
+    }
   }
 }
